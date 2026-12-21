@@ -1,0 +1,46 @@
+#!/usr/bin/env sh
+set -eu
+
+staged_files="$(git diff --cached --name-only --diff-filter=ACMR)"
+
+if [ -z "$staged_files" ]; then
+  exit 0
+fi
+
+secret_pattern='s[b]_secret_|e[y]JhbGci|g[h]p_|g[i]thub_pat_|A[K]IA[0-9A-Z]{4,}|B[E]GIN.*PRIVATE KEY'
+violations=0
+
+while IFS= read -r file; do
+  [ -z "$file" ] && continue
+  base="${file##*/}"
+
+  case "$base" in
+    .env.example)
+      ;;
+    .env|.env.*)
+      printf 'ERROR: Refusing to commit env file "%s". Only .env.example may be committed.\n' "$file" >&2
+      violations=1
+      continue
+      ;;
+    *.pem|*.key|*.p12|*.pfx)
+      printf 'ERROR: Refusing to commit private key or certificate file "%s".\n' "$file" >&2
+      violations=1
+      continue
+      ;;
+  esac
+
+  added_lines="$(git diff --cached -U0 -- "$file" | grep -E '^\+' | grep -vE '^\+\+\+' || true)"
+  if [ -n "$added_lines" ] && printf '%s\n' "$added_lines" | grep -Eq "$secret_pattern"; then
+    printf 'ERROR: Potential secret pattern detected in staged changes for "%s".\n' "$file" >&2
+    violations=1
+  fi
+done <<EOF
+$staged_files
+EOF
+
+if [ "$violations" -ne 0 ]; then
+  printf 'Commit blocked by .githooks/pre-commit. Remove sensitive files or tokens before committing.\n' >&2
+  exit 1
+fi
+
+exit 0
