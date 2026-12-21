@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js & build artifacts
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files (keep .env.example tracked)
+.env
+.env.*
+.env*.local
+!.env.example
+
+# Certificates & private keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Platform & local CLI state
+.vercel/
+.vercel
+.supabase/
+supabase/.temp/
+
+# Testing
+coverage/
+
+# Logs & temporary artifacts
+logs/
+tmp/
+temp/
+*.log
+*.tmp
+*.temp
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & editor swap/metadata files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*.swn
+*~
+.idea/
+.vscode/

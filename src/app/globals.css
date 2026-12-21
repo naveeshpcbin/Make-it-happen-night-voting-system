@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-void: #070B18;
+  --color-navy-surface: #0F172A;
+  --color-surface-lowest: #060E20;
+  --color-surface-low: #131B2E;
+  --color-surface-container: #171F33;
+  --color-surface-high: #222A3D;
+  --color-surface-highest: #2D3449;
+  --color-glass-border: #283044;
+  --color-glass-border-strong: #3F465C;
+  --color-star-gold: #F59E0B;
+  --color-star-light: #FFC174;
+  --color-emerald-verify: #4EDEA3;
+  --color-cyan-live: #54DDFC;
+  --color-ink: #EEF0FF;
+  --color-ink-muted: #BEC6E0;
+  --color-ink-subtle: #8990A8;
+  --color-danger: #FFB4AB;
+  --color-danger-bg: #93000A;
+
+  --font-display: var(--font-alata), sans-serif;
+  --font-sans: var(--font-instrument-sans), sans-serif;
+  --font-mono: var(--font-spline-mono), monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #070B18;
+    color: #EEF0FF;
+    font-family: var(--font-instrument-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-surface {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+}
